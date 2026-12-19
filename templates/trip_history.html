@@ -1,0 +1,62 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Bus<span>Track</span></h2>
+    <a href="/">Home</a>
+</nav>
+
+<section class="features">
+
+    <h2>Completed Trips History</h2>
+
+    <a href="/trips">
+        <button class="login-btn">Back to Trips</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="15" cellspacing="0"
+           style="margin:auto; background:white; width:95%;">
+
+        <tr>
+            <th>Bus Number</th>
+            <th>Route</th>
+            <th>Start Point</th>
+            <th>End Point</th>
+            <th>Departure Time</th>
+            <th>Arrival Time</th>
+            <th>Status</th>
+        </tr>
+
+        {% for trip in trips %}
+
+        <tr>
+            <td>{{ trip.bus_number }}</td>
+            <td>{{ trip.route_name }}</td>
+            <td>{{ trip.start_point }}</td>
+            <td>{{ trip.end_point }}</td>
+            <td>{{ trip.departure_time }}</td>
+            <td>{{ trip.arrival_time }}</td>
+            <td>{{ trip.trip_status }}</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if not trips %}
+        <p>No completed trips available yet.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

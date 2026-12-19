@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+</nav>
+
+<section class="features">
+
+    <h2>Customer Feedback</h2>
+
+    {% if feedbacks %}
+
+        {% for feedback in feedbacks %}
+
+        <div class="card">
+
+            <h3>Bus {{ feedback.bus_number }}</h3>
+
+            <p>
+                Rating:
+                {% for i in range(feedback.rating) %}
+                    ⭐
+                {% endfor %}
+            </p>
+
+            <p>
+                {{ feedback.comment if feedback.comment else "No comment provided." }}
+            </p>
+
+            <small>{{ feedback.created_at }}</small>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No feedback available yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/feedback">Add Your Feedback</a>
+
+</section>
+
+</body>
+</html>

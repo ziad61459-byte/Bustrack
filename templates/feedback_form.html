@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Feedback</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+</nav>
+
+<section class="features">
+
+    <h2>Add Feedback</h2>
+
+    <form action="{{ url_for('add_feedback') }}" method="POST">
+
+        <label>Select Bus:</label>
+        <select name="bus_id" required>
+            {% for bus in buses %}
+                <option value="{{ bus.id }}">
+                    Bus {{ bus.bus_number }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Rating:</label>
+        <select name="rating" required>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Very Good</option>
+            <option value="3">3 - Good</option>
+            <option value="2">2 - Fair</option>
+            <option value="1">1 - Poor</option>
+        </select>
+
+        <br><br>
+
+        <label>Comment:</label>
+        <textarea name="comment" placeholder="Write your feedback..."></textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Feedback</button>
+
+    </form>
+
+</section>
+
+</body>
+</html>

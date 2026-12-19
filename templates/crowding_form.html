@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Crowding</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>Update Crowding Level</h2>
+
+    <h3>Bus Number: {{ bus.bus_number }}</h3>
+
+    <form method="POST" style="max-width:400px; margin:auto;">
+
+        <label>Crowding Percentage (0 - 100)</label>
+
+        <input type="number"
+               name="crowding_percentage"
+               min="0"
+               max="100"
+               placeholder="Enter percentage"
+               required>
+
+        <br><br>
+
+        <button class="login-btn" type="submit">
+            Save Crowding
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/crowding">Back to Crowding</a>
+
+</section>
+
+</body>
+</html>

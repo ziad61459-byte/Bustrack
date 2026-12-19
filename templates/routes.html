@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Route Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+
+</nav>
+
+<section class="features">
+
+    <h2>Route Management</h2>
+
+    <a href="/add_route">
+        <button class="login-btn">+ Add New Route</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="15" cellspacing="0"
+           style="margin:auto; background:white; width:90%;">
+
+        <tr>
+            <th>Route Name</th>
+            <th>Start Point</th>
+            <th>End Point</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for route in routes %}
+        <tr>
+            <td>{{ route.route_name }}</td>
+            <td>{{ route.start_point }}</td>
+            <td>{{ route.end_point }}</td>
+
+            <td>
+                <a href="/edit_route/{{ route.id }}">Edit</a>
+
+                <form action="/delete_route/{{ route.id }}"
+                      method="POST" style="display:inline;">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not routes %}
+        <p>No routes available yet.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

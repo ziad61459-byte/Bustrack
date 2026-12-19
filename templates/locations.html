@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Locations</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+        #map {
+            height: 450px;
+            width: 85%;
+            margin: 30px auto;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+</nav>
+
+<section class="features">
+
+    <h2>Bus Location Tracking</h2>
+
+    <a href="/add_location">
+        <button class="login-btn">+ Add Bus Location</button>
+    </a>
+
+    <div class="simulation-controls">
+
+        {% for trip in trips %}
+
+        <div class="simulation-item">
+
+            <span>
+                Bus {{ trip.bus_number }} - {{ trip.route_name }}
+            </span>
+
+            <button
+                type="button"
+                onclick="startSimulation({{ trip.trip_id }})">
+                Start / Resume
+            </button>
+
+            <button
+                type="button"
+                onclick="stopSimulation({{ trip.trip_id }})">
+                Stop
+            </button>
+
+            <button
+                type="button"
+                onclick="restartSimulation({{ trip.trip_id }})">
+                Restart
+            </button>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div id="map"></div>
+
+    <br>
+
+    {% for location in locations %}
+
+    <div style="background:white; padding:20px; margin:15px auto; width:80%; border-radius:10px;">
+
+        <h3>Bus {{ location.bus_number }}</h3>
+
+        <p>Location: {{ location.location_name }}</p>
+
+        <p>Latitude: {{ location.latitude }}</p>
+
+        <p>Longitude: {{ location.longitude }}</p>
+
+        <small>Last Updated: {{ location.updated_at }}</small>
+
+        <br><br>
+
+        <form
+            action="{{ url_for('delete_location', location_id=location.id) }}"
+            method="POST"
+            onsubmit="return confirm('Are you sure you want to delete this bus location?');">
+
+            <button type="submit" class="login-btn">
+                Delete Location
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endfor %}
+
+    {% if not locations %}
+        <p>No bus locations available yet.</p>
+    {% endif %}
+
+</section>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+    var map = L.map('map');
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    var markers = [];
+
+    // Manual Bus Locations
+    var locations = [
+        {% for location in locations %}
+        {
+            bus: "{{ location.bus_number }}",
+            name: "{{ location.location_name }}",
+            lat: {{ location.latitude }},
+            lng: {{ location.longitude }}
+        },
+        {% endfor %}
+    ];
+
+    locations.forEach(function(location) {
+
+        var marker = L.marker([location.lat, location.lng])
+            .addTo(map)
+            .bindPopup(
+                "Bus " + location.bus +
+                " - " + location.name
+            );
+
+        markers.push(marker);
+
+    });
+
+
+    // Trip Bus Locations
+    var trips = [
+        {% for trip in trips %}
+        {
+            id: {{ trip.trip_id }},
+            bus: "{{ trip.bus_number }}",
+            route: "{{ trip.route_name }}",
+            lat: {{ trip.current_latitude }},
+            lng: {{ trip.current_longitude }},
+            active: {{ trip.is_simulating }}
+        },
+        {% endfor %}
+    ];
+
+
+    // Create Trip Markers
+    trips.forEach(function(trip) {
+
+        var marker = L.marker([trip.lat, trip.lng])
+            .addTo(map);
+
+        marker.bindPopup(
+            "Bus " + trip.bus +
+            "<br>Route: " + trip.route +
+            "<br>Simulation: " +
+            (trip.active ? "Running" : "Stopped")
+        );
+
+        markers.push(marker);
+
+
+        // Automatic Bus Movement
+        if (trip.active == 1) {
+
+            var timer = setInterval(function() {
+
+                fetch("/move_bus/" + trip.id)
+
+                    .then(response => response.json())
+
+                    .then(data => {
+
+                        if (data.error) {
+                            clearInterval(timer);
+                            console.log(data.error);
+                            return;
+                        }
+
+                        if (data.finished) {
+
+                            clearInterval(timer);
+
+                            marker.setPopupContent(
+                                "Bus " + trip.bus +
+                                "<br>Route: " + trip.route +
+                                "<br>Simulation: Finished"
+                            );
+
+                            return;
+                        }
+
+                        marker.setLatLng([
+                            data.latitude,
+                            data.longitude
+                        ]);
+
+                    })
+
+                    .catch(error => {
+                        clearInterval(timer);
+                        console.log(error);
+                    });
+
+            }, 300);
+
+        }
+
+    });
+
+
+    // Show All Markers
+    if (markers.length > 0) {
+
+        var group = L.featureGroup(markers);
+
+        map.fitBounds(group.getBounds(), {
+            padding: [50, 50]
+        });
+
+    } else {
+
+        map.setView([30.0444, 31.2357], 12);
+
+    }
+
+
+    // Start Bus Simulation
+    function startSimulation(tripId) {
+
+        fetch("/start_simulation/" + tripId, {
+            method: "POST"
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.success) {
+                alert("Bus Simulation Started!");
+                location.reload();
+            } else {
+                alert(data.error || "Could not start simulation");
+            }
+
+        })
+
+        .catch(error => {
+            console.log(error);
+            alert("An error occurred!");
+        });
+
+    }
+
+
+    // Stop Bus Simulation
+    function stopSimulation(tripId) {
+
+        fetch("/stop_simulation/" + tripId, {
+            method: "POST"
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.success) {
+                alert("Bus Simulation Stopped!");
+                location.reload();
+            } else {
+                alert(data.error || "Could not stop simulation");
+            }
+
+        })
+
+        .catch(error => {
+            console.log(error);
+            alert("An error occurred!");
+        });
+
+    }
+
+
+    // Restart Bus Simulation
+    function restartSimulation(tripId) {
+
+        if (!confirm("Are you sure you want to restart this trip?")) {
+            return;
+        }
+
+        fetch("/restart_simulation/" + tripId, {
+            method: "POST"
+        })
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            if (data.success) {
+                alert("Bus Simulation Restarted!");
+                location.reload();
+            } else {
+                alert(data.error || "Could not restart simulation");
+            }
+
+        })
+
+        .catch(error => {
+            console.log(error);
+            alert("An error occurred!");
+        });
+
+    }
+
+</script>
+
+</body>
+</html>

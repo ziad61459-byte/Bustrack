@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+
+</nav>
+
+<section class="features">
+
+    <h2>Bus Management</h2>
+
+    <a href="/add_bus">
+        <button class="login-btn">+ Add New Bus</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="15" cellspacing="0"
+           style="margin:auto; background:white; width:90%;">
+
+        <tr>
+            <th>Bus Number</th>
+            <th>Plate Number</th>
+            <th>Capacity</th>
+            <th>Model</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for bus in buses %}
+        <tr>
+            <td>{{ bus.bus_number }}</td>
+            <td>{{ bus.plate_number }}</td>
+            <td>{{ bus.capacity }}</td>
+            <td>{{ bus.model }}</td>
+            <td>{{ bus.status }}</td>
+
+            <td>
+                <a href="/edit_bus/{{ bus.id }}">Edit</a>
+
+                <form action="/delete_bus/{{ bus.id }}"
+                      method="POST"
+                      style="display:inline;">
+
+                    <button type="submit">Delete</button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not buses %}
+        <p>No buses available yet.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Route Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>{{ "Edit Route" if route else "Add New Route" }}</h2>
+
+    <form method="POST" style="max-width:400px; margin:auto;">
+
+        <input type="text"
+               name="route_name"
+               placeholder="Route Name"
+               value="{{ route.route_name if route else '' }}"
+               required><br><br>
+
+        <input type="text"
+               name="start_point"
+               placeholder="Start Point"
+               value="{{ route.start_point if route else '' }}"
+               required><br><br>
+
+        <input type="text"
+               name="end_point"
+               placeholder="End Point"
+               value="{{ route.end_point if route else '' }}"
+               required><br><br>
+
+        <button class="login-btn" type="submit">
+            Save Route
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/routes">Back to Routes</a>
+
+</section>
+
+</body>
+</html>

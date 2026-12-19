@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bus Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>{{ "Edit Bus" if bus else "Add New Bus" }}</h2>
+
+    <form method="POST" style="max-width:400px; margin:auto;">
+
+        <input type="text" name="bus_number"
+               placeholder="Bus Number"
+               value="{{ bus.bus_number if bus else '' }}"
+               required><br><br>
+
+        <input type="text" name="plate_number"
+               placeholder="Plate Number"
+               value="{{ bus.plate_number if bus else '' }}"
+               required><br><br>
+
+        <input type="number" name="capacity"
+               placeholder="Capacity"
+               min="1"
+               value="{{ bus.capacity if bus else '' }}"
+               required><br><br>
+
+        <input type="text" name="model"
+               placeholder="Bus Model"
+               value="{{ bus.model if bus else '' }}"
+               required><br><br>
+
+        <select name="status" required>
+
+            <option value="Active"
+                {% if bus and bus.status == 'Active' %}selected{% endif %}>
+                Active
+            </option>
+
+            <option value="Maintenance"
+                {% if bus and bus.status == 'Maintenance' %}selected{% endif %}>
+                Maintenance
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button class="login-btn" type="submit">
+            Save Bus
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="/buses">Back to Buses</a>
+
+</section>
+
+</body>
+</html>

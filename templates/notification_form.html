@@ -1,0 +1,42 @@
+\<!DOCTYPE html>
+
+\<html> \<head>     \<title>Add Notification\</title>     \<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"> \</head>
+
+\<body>
+
+\<section class="features">
+
+```
+<h2>Add New Notification</h2>
+
+<form method="POST">
+
+    <label>Notification Message:</label>
+    <br>
+    <input type="text" name="message" placeholder="Enter notification message" required>
+
+    <br><br>
+
+    <label>Notification Type:</label>
+    <br>
+
+    <select name="notification_type" required>
+        <option value="Crowding Update">Crowding Update</option>
+        <option value="Trip Reminder">Trip Reminder</option>
+        <option value="Bus Delay">Bus Delay</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" class="login-btn">Save Notification</button>
+
+</form>
+
+<br>
+<a href="/notifications">Back to Notifications</a>
+```
+
+\</section>
+
+\</body>
+\</html>

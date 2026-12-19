@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Trip</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>Add New Trip</h2>
+
+    <form method="POST">
+
+        <label>Select Bus:</label>
+        <select name="bus_id" required>
+            {% for bus in buses %}
+                <option value="{{ bus.id }}">
+                    Bus {{ bus.bus_number }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Select Route:</label>
+        <select name="route_id" required>
+            {% for route in routes %}
+                <option value="{{ route.id }}">
+                    {{ route.route_name }} ({{ route.start_point }} - {{ route.end_point }})
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>Departure Time:</label>
+        <input type="datetime-local" name="departure_time" required>
+
+        <br><br>
+
+        <label>Estimated Arrival:</label>
+        <input type="datetime-local" name="arrival_time" required>
+
+        <br><br>
+
+        <label>Trip Status:</label>
+        <select name="trip_status" required>
+            <option value="Scheduled">Scheduled</option>
+            <option value="On Time">On Time</option>
+            <option value="Delayed">Delayed</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <br><br>
+
+        <button type="submit" class="login-btn">Save Trip</button>
+
+    </form>
+
+    <br>
+    <a href="/trips">Back to Trips</a>
+
+</section>
+
+</body>
+</html>

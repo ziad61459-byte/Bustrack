@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Trip</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h2>Bus<span>Track</span></h2>
+    <a href="/">Home</a>
+</nav>
+
+<section class="features">
+
+    <h2>Edit Trip</h2>
+
+    <form method="POST">
+
+        <label>Bus Number</label>
+        <select name="bus_id" required>
+
+            {% for bus in buses %}
+            <option value="{{ bus.id }}"
+                {% if bus.id == trip.bus_id %}selected{% endif %}>
+                {{ bus.bus_number }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Route</label>
+        <select name="route_id" required>
+
+            {% for route in routes %}
+            <option value="{{ route.id }}"
+                {% if route.id == trip.route_id %}selected{% endif %}>
+                {{ route.route_name }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+        <br><br>
+
+        <label>Departure Time</label>
+        <input
+            type="datetime-local"
+            name="departure_time"
+            value="{{ trip.departure_time }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Estimated Arrival</label>
+        <input
+            type="datetime-local"
+            name="arrival_time"
+            value="{{ trip.arrival_time }}"
+            required
+        >
+
+        <br><br>
+
+        <label>Status</label>
+        <select name="trip_status" required>
+
+            <option value="Scheduled"
+                {% if trip.trip_status == "Scheduled" %}selected{% endif %}>
+                Scheduled
+            </option>
+
+            <option value="Running"
+                {% if trip.trip_status == "Running" %}selected{% endif %}>
+                Running
+            </option>
+
+            <option value="Completed"
+                {% if trip.trip_status == "Completed" %}selected{% endif %}>
+                Completed
+            </option>
+
+            <option value="Cancelled"
+                {% if trip.trip_status == "Cancelled" %}selected{% endif %}>
+                Cancelled
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit" class="login-btn">
+            Save Changes
+        </button>
+
+        <a href="/trips">
+            <button type="button">Cancel</button>
+        </a>
+
+    </form>
+
+</section>
+
+</body>
+</html>

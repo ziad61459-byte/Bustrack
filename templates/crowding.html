@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crowding Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+
+</nav>
+
+<section class="features">
+
+    <h2>Crowding Management</h2>
+
+    <table border="1" cellpadding="15" cellspacing="0"
+           style="margin:auto; background:white; width:90%;">
+
+        <tr>
+            <th>Bus Number</th>
+            <th>Crowding Percentage</th>
+            <th>Level</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in crowding_data %}
+        <tr>
+            <td>{{ item.bus_number }}</td>
+
+            <td>
+                {{ item.crowding_percentage if item.crowding_percentage is not none else 0 }}%
+            </td>
+
+            <td>
+                {% if item.crowding_percentage is none or item.crowding_percentage < 30 %}
+                    Low
+                {% elif item.crowding_percentage < 70 %}
+                    Medium
+                {% else %}
+                    High
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="/update_crowding/{{ item.bus_id }}">
+                    Update
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% if not crowding_data %}
+        <p>No buses available.</p>
+    {% endif %}
+
+</section>
+
+</body>
+</html>

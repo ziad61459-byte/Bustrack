@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Bus Location</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<section class="features">
+
+    <h2>Add Bus Location</h2>
+
+    <form method="POST">
+
+        <label>Select Bus:</label>
+        <br>
+
+        <select name="bus_id" required>
+            {% for bus in buses %}
+                <option value="{{ bus.id }}">
+                    Bus {{ bus.bus_number }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <br><br>
+
+        <label>City:</label>
+        <br>
+        <input type="text" name="city" placeholder="Example: Alexandria" required>
+
+        <br><br>
+
+        <label>Specific Location:</label>
+        <br>
+        <input type="text" name="specific_location" placeholder="Example: Raml Station" required>
+
+        <br><br>
+
+        <button type="submit" class="login-btn">Save Location</button>
+
+    </form>
+
+    <br>
+    <a href="/locations">Back to Locations</a>
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bus Search Results</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <h2>Bus<span>Track</span></h2>
+    </a>
+
+    <div class="nav-links">
+        <a href="/buses">Buses</a>
+        <a href="/routes">Routes</a>
+        <a href="/crowding">Crowding</a>
+        <a href="/trips">Trips</a>
+        <a href="/notifications">Notifications</a>
+        <a href="/locations">Bus Locations</a>
+        <a href="/feedback">Feedback</a>
+        <a href="/feedbacks">All Feedback</a>
+    </div>
+
+</nav>
+
+<section class="features">
+
+    <h2>Search Results</h2>
+
+    <p>Destination: {{ destination }}</p>
+
+    <br>
+
+    {% if results %}
+
+        <div class="cards">
+
+            {% for bus in results %}
+
+                {% if bus.bus_number %}
+
+                <div class="card">
+
+                    <h3>Bus {{ bus.bus_number }}</h3>
+
+                    <p>Route: {{ bus.route_name }}</p>
+
+                    <p>From: {{ bus.start_point }}</p>
+
+                    <p>To: {{ bus.end_point }}</p>
+
+                    <p>Plate Number: {{ bus.plate_number }}</p>
+
+                    <p>Model: {{ bus.model }}</p>
+
+                    <p>Status: {{ bus.status }}</p>
+
+                    <p>
+                        Crowding:
+                        {% if bus.crowding_percentage is not none %}
+                            {{ bus.crowding_percentage }}%
+                        {% else %}
+                            Not Available
+                        {% endif %}
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No buses found for this destination.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Back to Home</a>
+
+</section>
+
+</body>
+</html>
